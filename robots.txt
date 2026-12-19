@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hankloc.com/sitemap.xml
