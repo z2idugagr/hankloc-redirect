@@ -21,3 +21,8 @@
 - 繁中免費嵌入元件: https://hankloc.com/zh-tw/embed/
 - 日本語チュートリアル: https://hankloc.com/ja/tutorials/
 - Tutoriales en español: https://hankloc.com/es/tutorials/
+
+- Search tools, guides and services across LocRank and HankLoc: https://hankloc.com/search/
+- 繁中商店: https://hankloc.com/zh-tw/store/
+- 繁中企業服務與透明價格: https://hankloc.com/zh-tw/services/
+- 繁中支援、訂單與付款政策: https://hankloc.com/zh-tw/support/
