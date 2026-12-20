@@ -6,3 +6,4 @@
 - P1 Profile long-file and batch QA on phone hardware. Rerun the mobile lab after any change. One run scored 91.
 - P2 Verify Gumroad purchases, refunds and upgrade paths with owner-authorized records. Review privacy and costs before any advertising or affiliate experiment.
 - Compare the monitored apex and www with a private read-only DNS inventory before expanding coverage.
+- Verify product_slug and storefront_language in GA4 and reconcile with actual Gumroad receipts.

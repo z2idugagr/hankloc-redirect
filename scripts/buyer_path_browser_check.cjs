@@ -31,6 +31,20 @@ const paths = ["/de/steam-store-tc-pack/", "/tools/", "/blog/translation-pricing
    console.log("PASS", path, "destination, query string and fragment retained; no external request");
    await page.close();
   }
+  const productPage = await context.newPage();
+  for (const prefix of ["", "/zh-tw"]) {
+   for (const slug of ["global-short-video-localizer-lite","global-short-video-localizer-pro","viral-quiz-kit","product-photo-to-selling-video","taiwan-wording-checklist-free"]) {
+    await productPage.goto(base + prefix + "/store/" + slug + "/");
+    const events = await productPage.evaluate(slug => {
+     const link = document.querySelector('a[href="https://zidug.gumroad.com/l/' + slug + '"]');
+     link.addEventListener("click", e => e.preventDefault());
+     link.click();
+     return window.dataLayer.filter(e => e[0] === "event").map(e => [e[1],e[2].product_slug]);
+    }, slug);
+    assert.deepEqual(events, [[/lite$|free$/.test(slug) ? "free_product_click" : "paid_product_click", slug]]);
+    console.log("PASS product intent", prefix, slug);
+   }
+  }
   await context.close();
   for (const width of [390, 1440]) {
    const buyer = await browser.newContext({ viewport: { width, height: 900 } });

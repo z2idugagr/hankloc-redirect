@@ -9,3 +9,6 @@
 
 ## Domain monitoring
 - Check the HTTPS www destination and include new commercial pages in metadata and availability checks.
+
+## Commercial review
+- Distinguish free_product_click and paid_product_click on ten bilingual product pages with existing analytics. Neither event confirms a sale. Align brand descriptions.
