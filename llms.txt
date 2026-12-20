@@ -45,3 +45,6 @@
 - 简体中文首页（免费工具、数字商品、企业服务）: https://hankloc.com/zh-cn/
 - Deutsche Startseite (kostenlose Tools, digitale Produkte, Unternehmensservices): https://hankloc.com/de/
 - Page d'accueil en français (outils gratuits, produits numériques, services aux entreprises): https://hankloc.com/fr/
+- Página de inicio en español (herramientas gratuitas, productos digitales, servicios empresariales): https://hankloc.com/es/
+- Página inicial em português (ferramentas gratuitas, produtos digitais, serviços empresariais): https://hankloc.com/pt/
+- Pagina iniziale in italiano (strumenti gratuiti, prodotti digitali, servizi aziendali): https://hankloc.com/it/
