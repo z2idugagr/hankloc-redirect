@@ -32,5 +32,31 @@ const paths = ["/de/steam-store-tc-pack/", "/tools/", "/blog/translation-pricing
    await page.close();
   }
   await context.close();
+  for (const width of [390, 1440]) {
+   const buyer = await browser.newContext({ viewport: { width, height: 900 } });
+   await buyer.route("**/*", route => {
+    const url=route.request().url();
+    if(url.startsWith(base+"/"))return route.continue();
+    if(url==="https://zidug.gumroad.com/l/global-short-video-localizer-pro")return route.fulfill({status:200,contentType:"text/html",body:"<h1>Intercepted Pro checkout destination</h1>"});
+    return route.abort();
+   });
+   const page=await buyer.newPage();
+   const inside=async locator=>{await locator.scrollIntoViewIfNeeded();const box=await locator.boundingBox();assert(box&&box.width>0&&box.x>=-1&&box.x+box.width<=width+1,"control fits viewport");};
+   await page.goto(base+"/try/",{waitUntil:"domcontentloaded"});
+   await page.getByRole("button",{name:"Run QA",exact:true}).click();
+   assert.match(await page.locator("#srtout").innerText(),/4 issues/);
+   const preview=page.getByRole("link",{name:"Preview Pro · US$14.99",exact:true});
+   await inside(preview);await preview.click();
+   await page.waitForURL(base+"/store/global-short-video-localizer-pro/#pro-workflow-demo-title");
+   assert.equal(await page.locator("video[controls]").count(),1);
+   assert.equal(await page.locator("video[autoplay]").count(),0);
+   const purchase=page.getByRole("link",{name:"Get Pro on Gumroad · US$14.99",exact:true});
+   await inside(purchase);assert.equal(await purchase.getAttribute("href"),"https://zidug.gumroad.com/l/global-short-video-localizer-pro");
+   await purchase.click();await page.waitForURL("https://zidug.gumroad.com/l/global-short-video-localizer-pro");
+   assert.equal(await page.locator("h1").innerText(),"Intercepted Pro checkout destination");
+   console.log("PASS",width,"free timing QA → Pro preview → correct checkout destination (intercepted; no external request)");
+   await buyer.close();
+  }
+
  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
