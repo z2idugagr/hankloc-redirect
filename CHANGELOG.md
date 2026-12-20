@@ -1,4 +1,6 @@
 # Changes
+## 2026-12-21 · Buyer navigation
+- Replaced the old founder profile on missing URLs with a bilingual noindex page linking to both subtitle tools, store and order support.
 ## 2026-12-21 Taiwan time
 - Integrated the free-tool focus from PR 1 with current bilingual homepage, delivery and inquiry paths.
 - Unified the subtitle parser for English and Traditional Chinese. Preserved numeric text and short WebVTT cues. Blocked partial SRT downloads, aligned batch reporting and added test fixtures.

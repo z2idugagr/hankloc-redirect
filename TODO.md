@@ -1,4 +1,5 @@
 # Next session
+- Check missing URL reports for links worth restoring. Compare 28-day search clicks and verified orders after release.
 - P0 Check availability, form behavior and recent releases before expansion.
 - P1 Verify the Actions run and workflow permissions. Confirm no paid runners.
 - P1 Compare PR 1 with the current free-tool CTA and preserve later inquiry and delivery changes.
