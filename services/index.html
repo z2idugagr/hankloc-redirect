@@ -39,11 +39,15 @@ form{display:grid;gap:12px;max-width:640px}label{display:grid;gap:4px;color:var(
 <label>Deadline<input id="f-deadline" placeholder="e.g. 2027-01-15"></label>
 <label>Budget (USD)<input id="f-budget" inputmode="decimal" placeholder="e.g. 1500"></label>
 <label>Brief<textarea id="f-brief" rows="5" placeholder="What are you shipping, for which market, in what format?"></textarea></label>
-<button class="btn" type="submit">Send inquiry by email</button></form>
-<p class="sub">This opens your email app addressed to hello@hankloc.com. Prefer chat? Use the AI support button on this page; it quotes from the same official prices and hands complex cases to a human.</p></section>
+<label>Your email (optional, for follow-up)<input id="f-email" type="email" autocomplete="email" placeholder="you@company.com"></label>
+<label><span><input id="f-consent" type="checkbox"> I agree HankLoc may store my email to follow up this inquiry.</span></label>
+<button class="btn" type="submit">Send inquiry by email</button><p id="crm-status" aria-live="polite"></p></form>
+<p class="sub">This opens your email app addressed to hello@hankloc.com with your brief. Your email is stored for follow-up only if you enter it and tick consent; the brief itself travels by email, not to a database. Prefer chat? Use the AI support button on this page; it quotes from the same official prices and hands complex cases to a human.</p></section>
 <script>document.getElementById('inq').addEventListener('submit',function(e){e.preventDefault();
 var g=function(id){return document.getElementById(id).value};
 var body='Service: '+g('f-service')+'\nVolume: '+g('f-volume')+'\nDeadline: '+g('f-deadline')+'\nBudget USD: '+g('f-budget')+'\nBrief: '+g('f-brief');
+var em=g('f-email'),consent=document.getElementById('f-consent').checked;
+if(em&&consent){fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'hankloc-services'})}).then(function(r){document.getElementById('crm-status').textContent=r.ok?'Email saved for follow-up.':'Email could not be saved; your email app will still open.'}).catch(function(){document.getElementById('crm-status').textContent='Email could not be saved; your email app will still open.'});}
 location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('HankLoc enterprise inquiry: '+g('f-service'))+'&body='+encodeURIComponent(body);});</script></main>
 <footer><div class="wrap"><p>HankLoc and LocRank are operated together by Hank Chen. LocRank is the free tools and original reviews platform; HankLoc sells digital products and enterprise services.</p>
 <p><a href="/store/">Store</a> · <a href="/services/">Services</a> · <a href="/support/">Support</a> · <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p></div></footer><script>try{var t=localStorage.getItem('hl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
