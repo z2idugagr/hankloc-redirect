@@ -7,3 +7,5 @@
 - P2 Verify Gumroad purchases, refunds and upgrade paths with owner-authorized records. Review privacy and costs before any advertising or affiliate experiment.
 - Compare the monitored apex and www with a private read-only DNS inventory before expanding coverage.
 - Verify product_slug and storefront_language in GA4 and reconcile with actual Gumroad receipts.
+
+- Review post-release phone navigation and search landing engagement with field data when available.

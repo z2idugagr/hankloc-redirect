@@ -12,3 +12,6 @@
 
 ## Commercial review
 - Distinguish free_product_click and paid_product_click on ten bilingual product pages with existing analytics. Neither event confirms a sale. Align brand descriptions.
+
+## Visual design · 2026-12-21
+- Updated responsive navigation, illustrated landing pages, typography and shared content styling. No pricing or payment changes.
