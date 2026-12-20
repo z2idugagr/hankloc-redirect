@@ -11,3 +11,8 @@
 - Support, orders and payment policy: https://hankloc.com/support/
 - Free tools and reviews: https://locrank.com/test-center/
 - Contact: hello@hankloc.com
+
+- Free interactive trial (SRT QA, wording check, hook audit, quiz): https://hankloc.com/try/
+- Tutorials and free resources: https://hankloc.com/tutorials/
+- 繁中免費試用: https://hankloc.com/zh-tw/try/
+- 繁中教學: https://hankloc.com/zh-tw/tutorials/
