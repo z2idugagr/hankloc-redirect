@@ -38,4 +38,38 @@ document.addEventListener("click",function(e){var el=e.target.closest("button,a"
 if(/share|copy link|challenge/i.test(t))track("share_created");
 else if(/gumroad|pricing|trial|verify|store/i.test(t))track("share_paid_click");
 else if(/run|check|start|try/i.test(t)&&(q.get("utm_source")==="share"||q.get("score")))track("share_tool_start");},true);})();
+</script><script data-srt-file-report="1">
+(function(){
+var ta=document.getElementById('srt'); if(!ta||typeof parseSrt!=='function')return;
+var wrap=document.createElement('div'); wrap.style.margin='10px 0';
+wrap.innerHTML='<label class="btn ghost" style="cursor:pointer">Load .srt/.vtt file (local only, never uploaded)<input type="file" id="srtfile" accept=".srt,.vtt,text/plain" style="display:none"></label> '
++'<button type="button" class="btn ghost" id="srtreport">Download QA report (.csv)</button>'
++'<div id="srtfilenote" aria-live="polite" style="margin-top:6px;opacity:.85">Or drop a subtitle file onto the box above. VTT timestamps are normalized to SRT form in the box.</div>';
+ta.parentNode.insertBefore(wrap,ta.nextSibling);
+var lastName='subtitle';
+function normalize(t){return t.replace(/^WEBVTT.*$/m,'').replace(/(^|\n)(\d{2}:\d{2}[.,]\d{3})\s*-->/g,'$100:$2 -->').replace(/-->\s*(\d{2}:\d{2}[.,]\d{3})/g,'--> 00:$1');}
+function loadFile(f){if(!f)return; lastName=f.name.replace(/\.[^.]+$/,'')||'subtitle';
+ f.arrayBuffer().then(function(buf){var text; try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){var cands=[];['gb18030','big5'].forEach(function(enc){try{cands.push(new TextDecoder(enc,{fatal:true}).decode(buf));}catch(e2){}});function sc(t){var v=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);if((c>=0xE000&&c<=0xF8FF)||c===0xFFFD)v-=10;else if(c>=0x4E00&&c<=0x9FFF)v+=1;}return v;}cands.sort(function(a,b){return sc(b)-sc(a);}); text=cands[0]||new TextDecoder('big5').decode(buf);}
+  ta.value=normalize(text); document.getElementById('srtfilenote').textContent='Loaded locally: '+f.name+' ('+text.length+' chars)';
+  if(typeof srtQA==='function')srtQA();
+  if(typeof gtag==='function')gtag('event','srt_file_load',{file_ext:(f.name.split('.').pop()||'').toLowerCase()});
+ }).catch(function(){document.getElementById('srtfilenote').textContent='Could not read that file locally.';});}
+document.getElementById('srtfile').addEventListener('change',function(e){loadFile(e.target.files&&e.target.files[0]);});
+ta.addEventListener('dragover',function(e){e.preventDefault();});
+ta.addEventListener('drop',function(e){e.preventDefault(); loadFile(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]);});
+document.getElementById('srtreport').addEventListener('click',function(){
+ var cues=parseSrt(ta.value), note=document.getElementById('srtfilenote');
+ if(!cues.length){note.textContent='Run QA first, then download the report.'; return;}
+ var rows=[['cue','start_s','end_s','duration_s','cps','max_line_chars','lines','issues']];
+ cues.forEach(function(c,i){var d=c.e-c.s,cps=d>0?c.text.length/d:999,iss=[];
+  if(i>0&&c.s<cues[i-1].e)iss.push('overlap'); if(d<0.8)iss.push('too_short'); if(d>7)iss.push('too_long');
+  if(cps>20)iss.push('cps_over_20'); c.lines.forEach(function(l){if(l.length>42)iss.push('line_over_42');});
+  rows.push([i+1,c.s.toFixed(3),c.e.toFixed(3),d.toFixed(3),cps.toFixed(1),Math.max.apply(null,c.lines.map(function(l){return l.length;}).concat([0])),c.lines.length,iss.join(';')]);});
+ var csv=rows.map(function(r){return r.join(',');}).join('\n')+'\n';
+ var blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob); a.download=lastName+'-qa-report.csv';
+ document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ if(typeof gtag==='function')gtag('event','srt_report_download',{cues:cues.length});
+});
+})();
 </script></body></html>
