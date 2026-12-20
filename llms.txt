@@ -48,3 +48,6 @@
 - Página de inicio en español (herramientas gratuitas, productos digitales, servicios empresariales): https://hankloc.com/es/
 - Página inicial em português (ferramentas gratuitas, produtos digitais, serviços empresariais): https://hankloc.com/pt/
 - Pagina iniziale in italiano (strumenti gratuiti, prodotti digitali, servizi aziendali): https://hankloc.com/it/
+- Nederlandse startpagina (gratis tools, digitale producten, zakelijke services): https://hankloc.com/nl/
+- Русская главная (бесплатные инструменты, цифровые продукты, корпоративные услуги): https://hankloc.com/ru/
+- الصفحة الرئيسية بالعربية (أدوات مجانية، منتجات رقمية، خدمات للشركات): https://hankloc.com/ar/
