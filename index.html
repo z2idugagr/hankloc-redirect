@@ -26,6 +26,12 @@ header{position:sticky;top:0;background:rgba(11,23,21,.94);border-bottom:1px sol
 section{padding:40px 0}h2{font-size:1.7rem;margin-bottom:8px}.sub{color:var(--muted);margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin-bottom:8px}.card p{color:var(--muted);font-size:.96rem}.price{color:var(--teal);font-weight:800;margin:10px 0}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.92rem}
+#inquiry{scroll-margin-top:96px}
+#inq label{min-width:0}#inq input,#inq select,#inq textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--muted);padding:10px;border-radius:10px}
+#inq .btn{border:1px solid var(--teal);cursor:pointer;font:inherit;font-weight:700;margin:0}
+#inq .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+#inq .muted{color:var(--muted);font-size:.93rem}#inq [hidden]{display:none}
+@media(max-width:760px){#inquiry{scroll-margin-top:190px}}
 </style>
 <link rel="alternate" hreflang="en" href="https://hankloc.com/" />
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://hankloc.com/zh-tw/" />
@@ -140,25 +146,79 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 
 <section id="services"><h2>Services with transparent prices</h2><p class="sub">Final scope and price are confirmed in writing before payment. Fixed price orders pay by PayPal; enterprise invoices are issued via Wise with details provided at invoice time. Rush work is quoted at 1.3x where capacity allows.</p>
 <div class="grid">
-<div class="card"><h3>Professional translation</h3><p>English to Taiwan Traditional Chinese and Simplified to Taiwan Traditional, including game and marketing copy.</p><p class="price">US$0.08 / word</p><a href="#inquiry">Ask for a quote</a></div>
-<div class="card"><h3>Simplified Chinese review</h3><p>Review and Taiwan wording correction of existing Simplified Chinese content.</p><p class="price">US$0.04 / word</p><a href="#inquiry">Ask for a quote</a></div>
-<div class="card"><h3>Subtitle translation</h3><p>English to Taiwan Traditional subtitles including timing production.</p><p class="price">US$6.00 / minute, minimum US$30</p><a href="#inquiry">Ask for a quote</a></div>
+<div class="card"><h3>Professional translation</h3><p>English to Taiwan Traditional Chinese and Simplified to Taiwan Traditional, including game and marketing copy.</p><p class="price">US$0.08 / word</p><a href="#inquiry" data-service="Translation" aria-label="Ask for a quote for translation">Ask for a quote</a></div>
+<div class="card"><h3>Simplified Chinese review</h3><p>Review and Taiwan wording correction of existing Simplified Chinese content.</p><p class="price">US$0.04 / word</p><a href="#inquiry" data-service="Simplified Chinese review" aria-label="Ask for a quote for simplified chinese review">Ask for a quote</a></div>
+<div class="card"><h3>Subtitle translation</h3><p>English to Taiwan Traditional subtitles including timing production.</p><p class="price">US$6.00 / minute, minimum US$30</p><a href="#inquiry" data-service="Subtitle translation" aria-label="Ask for a quote for subtitle translation">Ask for a quote</a></div>
 <div class="card"><h3>Short video editing</h3><p>Vertical short video editing with subtitles, ready to publish.</p><p class="price">US$55 to 90 / video</p><a href="https://locrank.com/trial/?utm_source=hankloc&utm_medium=referral&utm_campaign=services">Start with a US$30 trial</a></div>
 <div class="card"><h3>LocRank Verify</h3><p>Human localization quality review with a written report, powered by LocRank quality data.</p><p class="price">US$149 fixed</p><a href="https://locrank.com/pricing/?utm_source=hankloc&utm_medium=referral&utm_campaign=services">See Verify and pricing</a></div>
 <div class="card"><h3>AI workflow and white label</h3><p>AI workflow setup, localization QA pipelines and white label production for agencies. Brief first, written quote, no invented price.</p><p class="price">Written quote</p><a href="https://locrank.com/white-label/?utm_source=hankloc&utm_medium=referral&utm_campaign=services">White label details</a></div>
 </div>
 <p class="sub" style="margin-top:18px">See real work samples in the <a href="https://locrank.com/portfolio/?utm_source=hankloc&utm_medium=referral&utm_campaign=services">portfolio on LocRank</a>. Long term and monthly arrangements are quoted in writing after a paid trial.</p></section>
 
-<section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us the service, volume, deadline and budget. We reply with a written scope and price before any payment. Prefer email? Write to <a href="mailto:hello@hankloc.com">hello@hankloc.com</a>.</p>
+<section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us the service, volume, deadline and budget. We reply with a written scope and price before any payment.</p>
 <form id="inq" style="display:grid;gap:10px;max-width:640px">
-<label>Service <select id="iq-service" style="width:100%;padding:10px;border-radius:10px"><option>Translation</option><option>Subtitle translation</option><option>Short video editing</option><option>LocRank Verify</option><option>AI workflow</option><option>White label / long term</option></select></label>
+<label>Service <select id="iq-service" style="width:100%;padding:10px;border-radius:10px"><option>Translation</option><option>Simplified Chinese review</option><option>Subtitle translation</option><option>Short video editing</option><option>LocRank Verify</option><option>AI workflow</option><option>White label / long term</option></select></label>
 <label>Volume <input id="iq-volume" placeholder="e.g. 37,500 words, 30 minutes, 10 videos" style="width:100%;padding:10px;border-radius:10px"></label>
 <label>Deadline <input id="iq-deadline" placeholder="e.g. 21 days" style="width:100%;padding:10px;border-radius:10px"></label>
 <label>Budget (USD) <input id="iq-budget" placeholder="e.g. 4,500" style="width:100%;padding:10px;border-radius:10px"></label>
 <label>Brief <textarea id="iq-brief" rows="4" style="width:100%;padding:10px;border-radius:10px"></textarea></label>
-<button class="btn" type="submit" style="border:0;cursor:pointer">Send inquiry by email</button>
+<p class="row"><button class="btn" type="submit">Open email draft</button>
+<button class="btn ghost" type="button" id="copyInquiry">Copy inquiry</button></p>
+<p class="muted">Send the draft from your mail app, or paste the copied text into an email to <a href="mailto:hello@hankloc.com">hello@hankloc.com</a>.</p>
+<p class="muted" id="inqMsg" role="status"></p>
+<textarea id="inqManual" aria-label="Inquiry text to copy" readonly hidden rows="6"></textarea>
 </form>
-<script>document.getElementById('inq').addEventListener('submit',function(e){e.preventDefault();var v=function(id){return document.getElementById(id).value};var body='Service: '+v('iq-service')+'\nVolume: '+v('iq-volume')+'\nDeadline: '+v('iq-deadline')+'\nBudget USD: '+v('iq-budget')+'\nBrief: '+v('iq-brief');location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('HankLoc enterprise inquiry: '+v('iq-service'))+'&body='+encodeURIComponent(body);});</script>
+<script>
+(() => {
+ const form = document.getElementById('inq');
+ document.querySelectorAll('#services [data-service]').forEach(link => {
+  link.addEventListener('click', e => {
+   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+   form.querySelector('#iq-service').value = link.dataset.service;
+   resetDraft();
+  });
+ });
+ const message = form.querySelector('#inqMsg');
+ const manual = form.querySelector('#inqManual');
+ const value = id => form.querySelector('#' + id).value.trim();
+ const body = () => [
+  'Service: ' + value('iq-service'),
+  'Volume: ' + value('iq-volume'),
+  'Deadline: ' + value('iq-deadline'),
+  'Budget USD: ' + value('iq-budget'),
+  'Brief: ' + value('iq-brief')
+ ].join('\n');
+ function resetDraft() {
+  manual.hidden = true;
+  manual.value = '';
+  message.textContent = '';
+ }
+ form.addEventListener('input', resetDraft);
+ form.querySelector('#copyInquiry').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  resetDraft();
+  const text = body();
+  try {
+   await navigator.clipboard.writeText(text);
+   if (text === body()) message.textContent = 'Copied. Paste the text into your email and send it to hello@hankloc.com.';
+  } catch {
+   if (text !== body()) return;
+   message.textContent = 'Copy the selected text below and email it to hello@hankloc.com.';
+   manual.value = text;
+   manual.hidden = false;
+   manual.focus();
+   manual.select();
+  }
+ });
+ form.addEventListener('submit', e => {
+  e.preventDefault();
+  resetDraft();
+  const subject = 'HankLoc enterprise inquiry: ' + value('iq-service');
+  message.textContent = 'If no draft opens or text is missing, use Copy inquiry.';
+  location.href = 'mailto:hello@hankloc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body());
+ });
+})();
+</script>
 </section>
 
 <section><h2>Need it done for you?</h2><p class="sub">LocRank helps games and brands enter Asia with localization checks, subtitles, short-form video, and white-label production. Tell us your scope, volume, deadline, and budget range.</p>
