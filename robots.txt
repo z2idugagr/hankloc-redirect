@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://hankloc.com/sitemap.xml
+# AI discovery summary: https://hankloc.com/llms.txt
 Sitemap: https://hankloc.com/sitemap-index.xml
