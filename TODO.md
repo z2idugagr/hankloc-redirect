@@ -1,0 +1,6 @@
+# Next session
+- P0 Check availability, form behavior and recent releases before expansion.
+- P1 Verify the Actions run and workflow permissions. Confirm no paid runners.
+- P1 Compare PR 1 with the current free-tool CTA and preserve later inquiry and delivery changes.
+- P1 Profile long-file and batch QA on phone hardware. Rerun the mobile lab after any change. One run scored 91.
+- P2 Verify Gumroad purchases, refunds and upgrade paths with owner-authorized records. Review privacy and costs before any advertising or affiliate experiment.
