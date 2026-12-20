@@ -110,4 +110,168 @@ document.getElementById('srtbatchreport').addEventListener('click',function(){
  if(typeof gtag==='function')gtag('event','srt_batch_report_download',{files:batchFiles});
 });
 })();
-</script><script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'srt',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['srt_file_load','srt_batch_qa','srt_report_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script></body></html>
+</script><script data-surpass="srt-thresholds-normalized-zip">
+(function(){
+"use strict";
+var zh=(document.documentElement.lang||"").toLowerCase().indexOf("zh")===0;
+var T=zh?{title:"進階品管門檻（可調）",cps:"CPS 上限",line:"每行字數上限",min:"最短秒數",max:"最長秒數",gap:"最小間隔 ms",norm:"下載正規化 SRT（重編號、時間格式統一）",zip:"下載批次 ZIP（每檔 CSV 報告＋正規化 SRT）",note:"檢查含空字幕、編號錯誤、間隔太小、標記標籤、超過兩行。全部在本機處理。",empty:"空字幕",invalid:"結束時間不晚於開始",gapI:"與前一條間隔太小",markup:"含標記標籤",lines:"超過兩行",numbering:"編號錯誤",malformed:"格式錯誤段落"}
+:{title:"Advanced QA thresholds (adjustable)",cps:"Max CPS",line:"Max chars per line",min:"Min duration s",max:"Max duration s",gap:"Min gap ms",norm:"Download normalized SRT (renumbered, uniform timestamps)",zip:"Download batch ZIP (per-file CSV report + normalized SRT)",note:"Checks also cover empty cues, numbering errors, tiny gaps, markup tags and more than two lines. All local.",empty:"empty cue",invalid:"end is not after start",gapI:"gap after previous cue too small",markup:"contains markup tags",lines:"more than two lines",numbering:"numbering error",malformed:"malformed block"};
+var CRC=null;
+function crc32(bytes){if(!CRC){CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC[n]=c>>>0;}}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC[(crc^bytes[i])&0xFF]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  function u16(v){return [v&255,(v>>>8)&255];}
+  function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(local),name,data);
+    var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    central.push(new Uint8Array(cen),name);
+    offset+=local.length+name.length+data.length;
+  });
+  var cenSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0)));
+  var all=chunks.concat(central,[end]),total=all.reduce(function(s,c){return s+c.length;},0),out=new Uint8Array(total),p=0;
+  all.forEach(function(c){out.set(c,p);p+=c.length;});
+  return out;
+}
+function parseCuesDetailed(text){
+  var blocks=String(text||"").replace(/\r/g,"").split(/\n\s*\n/),cues=[],malformed=0;
+  blocks.forEach(function(b){
+    if(!b.trim()||/^WEBVTT/.test(b.trim()))return;
+    var m=b.match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/);
+    if(!m){malformed++;return;}
+    var raw=b.split("\n"),num=null;
+    if(/^\d+$/.test((raw[0]||"").trim()))num=+raw[0].trim();
+    var lines=raw.filter(function(l){return l.trim()&&!/^\d+$/.test(l.trim())&&l.indexOf("-->")<0;}).map(function(l){return l.trim();});
+    cues.push({num:num,s:+m[1]*3600+ +m[2]*60+ +m[3]+ +m[4]/1000,e:+m[5]*3600+ +m[6]*60+ +m[7]+ +m[8]/1000,lines:lines,text:lines.join(" ")});
+  });
+  return {cues:cues,malformed:malformed};
+}
+function qaCues(cues,th,malformed){
+  var issues=[],rows=[];
+  cues.forEach(function(c,i){
+    var d=c.e-c.s,cps=d>0?c.text.length/d:999,iss=[];
+    if(!c.text)iss.push("empty_cue");
+    if(d<=0)iss.push("invalid_duration");
+    if(i>0&&c.s<cues[i-1].e)iss.push("overlap");
+    else if(i>0&&(c.s-cues[i-1].e)*1000<th.gapMs)iss.push("gap_too_small");
+    if(d>0&&d<th.minDur)iss.push("too_short");
+    if(d>th.maxDur)iss.push("too_long");
+    if(cps>th.cps)iss.push("cps_over_"+th.cps);
+    c.lines.forEach(function(l){if(l.length>th.line)iss.push("line_over_"+th.line);});
+    if(c.lines.length>2)iss.push("more_than_two_lines");
+    if(/<[^>]+>|\{\\[^}]+\}/.test(c.text))iss.push("markup_tags");
+    if(c.num!==null&&c.num!==i+1)iss.push("numbering_error");
+    iss.forEach(function(code){issues.push("#"+(i+1)+" "+code);});
+    rows.push({cue:i+1,start:c.s,end:c.e,duration:d,cps:cps,maxLine:Math.max.apply(null,c.lines.map(function(l){return l.length;}).concat([0])),lines:c.lines.length,issues:iss});
+  });
+  if(malformed)issues.push(T.malformed+" x"+malformed);
+  return {issues:issues,rows:rows};
+}
+function fmtTime(sec){
+  if(sec<0)sec=0;var ms=Math.round(sec*1000),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),mm=ms%1000;
+  function p(v,n){v=String(v);while(v.length<n)v="0"+v;return v;}
+  return p(h,2)+":"+p(m,2)+":"+p(s,2)+","+p(mm,3);
+}
+function normalizeSrt(text){
+  var parsed=parseCuesDetailed(text),out=[],n=0;
+  parsed.cues.forEach(function(c){
+    var lines=c.lines.filter(function(l){return l;});
+    if(!lines.length||c.e<=c.s)return;
+    n++;out.push(n+"\n"+fmtTime(c.s)+" --> "+fmtTime(c.e)+"\n"+lines.join("\n"));
+  });
+  return out.join("\n\n")+(out.length?"\n":"");
+}
+function thresholds(){
+  function v(id,def){var el=document.getElementById(id),x=el?parseFloat(el.value):NaN;return isFinite(x)&&x>0?x:def;}
+  return {cps:v("th-cps",20),line:v("th-line",42),minDur:v("th-min",0.8),maxDur:v("th-max",7),gapMs:v("th-gap",80)};
+}
+function esc(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function reportCsv(text){
+  var parsed=parseCuesDetailed(text),qa=qaCues(parsed.cues,thresholds(),parsed.malformed);
+  var rows=[["cue","start_s","end_s","duration_s","cps","max_line_chars","lines","issues"]];
+  qa.rows.forEach(function(r){rows.push([r.cue,r.start.toFixed(3),r.end.toFixed(3),r.duration.toFixed(3),r.cps.toFixed(1),r.maxLine,r.lines,r.issues.join(";")]);});
+  return rows.map(function(r){return r.map(esc).join(",");}).join("\n")+"\n";
+}
+function download(name,blob){
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function decode(buf){
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(buf);}catch(e){
+    var c=[];["gb18030","big5"].forEach(function(enc){try{c.push(new TextDecoder(enc,{fatal:true}).decode(buf));}catch(e2){}});
+    function sc(t){var v=0;for(var i=0;i<t.length;i++){var ch=t.charCodeAt(i);if((ch>=0xE000&&ch<=0xF8FF)||ch===0xFFFD)v-=10;else if(ch>=0x4E00&&ch<=0x9FFF)v+=1;}return v;}
+    c.sort(function(a,b){return sc(b)-sc(a);});return c[0]||new TextDecoder("big5").decode(buf);
+  }
+}
+function normalizeVtt(t){return t.replace(/^WEBVTT.*$/m,"").replace(/(^|\n)(\d{2}:\d{2}[.,]\d{3})\s*-->/g,"$100:$2 -->").replace(/-->\s*(\d{2}:\d{2}[.,]\d{3})/g,"--> 00:$1");}
+var zipEntries=[];
+function init(){
+  var ta=document.getElementById("srt");if(!ta||document.getElementById("th-cps"))return;
+  var panel=document.createElement("div");
+  panel.style.cssText="margin-top:12px;line-height:1.7";
+  function field(id,label,val,step){return '<label style="display:inline-block;margin:4px 10px 4px 0">'+label+' <input type="number" id="'+id+'" value="'+val+'" step="'+step+'" min="0" style="width:76px;padding:6px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)"></label>';}
+  panel.innerHTML="<strong>"+T.title+"</strong><br>"
+    +field("th-cps",T.cps,20,1)+field("th-line",T.line,42,1)+field("th-min",T.min,0.8,0.1)+field("th-max",T.max,7,0.5)+field("th-gap",T.gap,80,10)
+    +'<div><button type="button" class="btn ghost" id="srtnorm">'+T.norm+'</button> '
+    +'<button type="button" class="btn ghost" id="srtzip" disabled>'+T.zip+'</button></div>'
+    +'<div style="opacity:.85">'+T.note+"</div>";
+  ta.parentNode.insertBefore(panel,ta.nextSibling);
+  try{
+    var saved=JSON.parse(localStorage.getItem("hl-srt-thresholds")||"{}");
+    [["th-cps","cps"],["th-line","line"],["th-min","minDur"],["th-max","maxDur"],["th-gap","gapMs"]].forEach(function(p){
+      if(saved[p[1]])document.getElementById(p[0]).value=saved[p[1]];
+      document.getElementById(p[0]).addEventListener("change",function(){try{localStorage.setItem("hl-srt-thresholds",JSON.stringify(thresholds()));}catch(e){}});
+    });
+  }catch(e){}
+  var enhanced=function(){
+    var parsed=parseCuesDetailed(ta.value),out=document.getElementById("srtout");
+    if(!parsed.cues.length){out.textContent=L.nocue;return;}
+    var qa=qaCues(parsed.cues,thresholds(),parsed.malformed);
+    setResult("srt-qa",qa.issues.length?Math.max(0,100-qa.issues.length*10):100);
+    out.innerHTML='<span class="score">'+(qa.issues.length?L.fail:L.pass)+"</span>\n"+parsed.cues.length+" cues, "+qa.issues.length+" "+L.issues+(qa.issues.length?"\n"+qa.issues.join("\n"):"");
+    if(typeof gtag==="function")gtag("event","srt_qa_advanced",{cues:parsed.cues.length,issues:qa.issues.length});
+  };
+  try{window.srtQA=enhanced;}catch(e){}
+  try{srtQA=enhanced;}catch(e){}
+  document.getElementById("srtnorm").addEventListener("click",function(){
+    download("subtitle-normalized.srt",new Blob([normalizeSrt(ta.value)],{type:"text/plain;charset=utf-8"}));
+    if(typeof gtag==="function")gtag("event","srt_report_download",{kind:"normalized"});
+  });
+  document.addEventListener("click",function(e){
+    var el=e.target.closest?e.target.closest("#srtreport"):null;if(!el)return;
+    e.preventDefault();e.stopPropagation();
+    download("srt-qa-report.csv",new Blob([reportCsv(ta.value)],{type:"text/csv;charset=utf-8"}));
+    if(typeof gtag==="function")gtag("event","srt_report_download",{kind:"advanced_csv"});
+  },true);
+  var batch=document.getElementById("srtbatch");
+  if(batch)batch.addEventListener("change",function(e){
+    var files=Array.prototype.slice.call(e.target.files||[]).slice(0,20);
+    zipEntries=[];var btn=document.getElementById("srtzip");btn.disabled=true;
+    if(!files.length)return;
+    var pending=files.length,used={};
+    files.forEach(function(f){
+      f.arrayBuffer().then(function(buf){
+        var text=normalizeVtt(decode(buf)),base=f.name.replace(/\.[^.]+$/,"")||"subtitle";
+        base=base.replace(/[\\/:*?"<>|]/g,"-");
+        if(used[base])base=base+"-"+(++used[base]);else used[base]=1;
+        zipEntries.push({name:base+"-qa-report.csv",text:reportCsv(text)});
+        zipEntries.push({name:base+"-normalized.srt",text:normalizeSrt(text)});
+        if(--pending<=0)btn.disabled=false;
+      }).catch(function(){if(--pending<=0&&zipEntries.length)btn.disabled=false;});
+    });
+  });
+  document.getElementById("srtzip").addEventListener("click",function(){
+    if(!zipEntries.length)return;
+    download("hankloc-srt-qa-batch.zip",new Blob([makeZip(zipEntries)],{type:"application/zip"}));
+    if(typeof gtag==="function")gtag("event","srt_report_download",{kind:"batch_zip",files:zipEntries.length/2});
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.__surpassTry={makeZip:makeZip,parseCuesDetailed:parseCuesDetailed,qaCues:qaCues,normalizeSrt:normalizeSrt,fmtTime:fmtTime,reportCsv:reportCsv};
+})();
+</script>
+<script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'srt',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['srt_file_load','srt_batch_qa','srt_report_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script></body></html>
