@@ -64,4 +64,42 @@ document.getElementById('srtreport').addEventListener('click',function(){
  if(typeof gtag==='function')gtag('event','srt_report_download',{cues:cues.length});
 });
 })();
+</script><script data-srt-batch="1">
+(function(){
+var ta=document.getElementById('srt'); if(!ta||typeof parseSrt!=='function')return;
+var wrap=document.createElement('div'); wrap.style.margin='10px 0';
+wrap.innerHTML='<label class="btn ghost" style="cursor:pointer">批次 QA：載入最多 20 個 .srt/.vtt 檔案（只在本機）<input type="file" id="srtbatch" accept=".srt,.vtt,text/plain" multiple style="display:none"></label> '
++'<button type="button" class="btn ghost" id="srtbatchreport" disabled>下載合併批次報告 (.csv)</button>'
++'<div id="srtbatchnote" aria-live="polite" style="margin-top:6px;opacity:.85">一份含檔案欄位的合併 CSV，檔案不離開你的瀏覽器。</div>';
+ta.parentNode.insertBefore(wrap,ta.nextSibling);
+var batchRows=null,batchFiles=0;
+function decode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){var c=[];['gb18030','big5'].forEach(function(enc){try{c.push(new TextDecoder(enc,{fatal:true}).decode(buf));}catch(e2){}});function sc(t){var v=0;for(var i=0;i<t.length;i++){var ch=t.charCodeAt(i);if((ch>=0xE000&&ch<=0xF8FF)||ch===0xFFFD)v-=10;else if(ch>=0x4E00&&ch<=0x9FFF)v+=1;}return v;}c.sort(function(a,b){return sc(b)-sc(a);});return c[0]||new TextDecoder('big5').decode(buf);}}
+function normalize(t){return t.replace(/^WEBVTT.*$/m,'').replace(/(^|\n)(\d{2}:\d{2}[.,]\d{3})\s*-->/g,'$100:$2 -->').replace(/-->\s*(\d{2}:\d{2}[.,]\d{3})/g,'--> 00:$1');}
+function esc(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+document.getElementById('srtbatch').addEventListener('change',function(e){
+ var files=[].slice.call(e.target.files||[]).slice(0,20); if(!files.length)return;
+ var note=document.getElementById('srtbatchnote'); note.textContent='正在本機檢查 '+files.length+' 個檔案...';
+ Promise.all(files.map(function(f){return f.arrayBuffer().then(function(buf){return {name:f.name,text:normalize(decode(buf))};}).catch(function(){return {name:f.name,text:''};});})).then(function(items){
+  batchRows=[['file','cue','start_s','end_s','duration_s','cps','max_line_chars','lines','issues']]; batchFiles=items.length; var totalIssues=0,totalCues=0;
+  items.forEach(function(it){var cues=parseSrt(it.text); totalCues+=cues.length;
+   if(!cues.length){batchRows.push([it.name,0,'','','','','','', 'no_cues_found']); totalIssues++; return;}
+   cues.forEach(function(c,i){var d=c.e-c.s,cps=d>0?c.text.length/d:999,iss=[];
+    if(i>0&&c.s<cues[i-1].e)iss.push('overlap'); if(d<0.8)iss.push('too_short'); if(d>7)iss.push('too_long');
+    if(cps>20)iss.push('cps_over_20'); c.lines.forEach(function(l){if(l.length>42)iss.push('line_over_42');});
+    totalIssues+=iss.length;
+    batchRows.push([it.name,i+1,c.s.toFixed(3),c.e.toFixed(3),d.toFixed(3),cps.toFixed(1),Math.max.apply(null,c.lines.map(function(l){return l.length;}).concat([0])),c.lines.length,iss.join(';')]);});});
+  document.getElementById('srtbatchreport').disabled=false;
+  note.textContent='批次 QA 完成（本機）：'+batchFiles+' 個檔案、'+totalCues+' 條字幕、'+totalIssues+' 個問題。可下載合併報告。';
+  if(typeof gtag==='function')gtag('event','srt_batch_qa',{files:batchFiles,cues:totalCues,issues:totalIssues});
+ });
+});
+document.getElementById('srtbatchreport').addEventListener('click',function(){
+ if(!batchRows)return;
+ var csv=batchRows.map(function(r){return r.map(esc).join(',');}).join('\n')+'\n';
+ var blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob); a.download='subtitle-batch-qa-report.csv';
+ document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ if(typeof gtag==='function')gtag('event','srt_batch_report_download',{files:batchFiles});
+});
+})();
 </script></body></html>
