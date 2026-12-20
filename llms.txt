@@ -16,3 +16,8 @@
 - Tutorials and free resources: https://hankloc.com/tutorials/
 - 繁中免費試用: https://hankloc.com/zh-tw/try/
 - 繁中教學: https://hankloc.com/zh-tw/tutorials/
+
+- Free embed widgets (Taiwan wording checker iframe): https://hankloc.com/embed/
+- 繁中免費嵌入元件: https://hankloc.com/zh-tw/embed/
+- 日本語チュートリアル: https://hankloc.com/ja/tutorials/
+- Tutoriales en español: https://hankloc.com/es/tutorials/
