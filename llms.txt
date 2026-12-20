@@ -1,5 +1,5 @@
 # HankLoc
-> Enterprise localization, translation, subtitles, short video, AI workflow services and digital products. Operated together with LocRank (free tools and original reviews).
+> HankLoc offers browser-based subtitle checks and digital products by Hank Chen. For B2B localization and production inquiries, visit https://locrank.com/#inquiry
 
 - Home (digital products, free trials, localization services): https://hankloc.com/
 - Store: https://hankloc.com/store/
