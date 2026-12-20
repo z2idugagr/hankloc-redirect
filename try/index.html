@@ -110,4 +110,4 @@ document.getElementById('srtbatchreport').addEventListener('click',function(){
  if(typeof gtag==='function')gtag('event','srt_batch_report_download',{files:batchFiles});
 });
 })();
-</script></body></html>
+</script><script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'srt',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['srt_file_load','srt_batch_qa','srt_report_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script></body></html>
