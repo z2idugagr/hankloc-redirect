@@ -4,3 +4,6 @@
 - Unified the subtitle parser for English and Traditional Chinese. Preserved numeric text and short WebVTT cues. Blocked partial SRT downloads, aligned batch reporting and added test fixtures.
 - Three local mobile runs with external HTTPS blocked. Tool performance median 99 to 97, LCP 1.536s to 1.533s. No field INP.
 - Added site tests and handoff documentation. Check Actions for actual workflow status.
+
+## Domain monitoring
+- Check the HTTPS www destination and include new commercial pages in metadata and availability checks.
