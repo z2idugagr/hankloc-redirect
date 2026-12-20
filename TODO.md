@@ -9,3 +9,4 @@
 - Verify product_slug and storefront_language in GA4 and reconcile with actual Gumroad receipts.
 
 - Review post-release phone navigation and search landing engagement with field data when available.
+- Verify first scheduled queue pickup against the issue timeline and distinguish it from a bot receipt.
