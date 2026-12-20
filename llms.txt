@@ -1,7 +1,9 @@
 # HankLoc
 > Enterprise localization, translation, subtitles, short video, AI workflow services and digital products. Operated together with LocRank (free tools and original reviews).
 
+- Home (digital products, free trials, localization services): https://hankloc.com/
 - Store: https://hankloc.com/store/
+- Airbnb Welcome Book Template (US$9.99): https://hankloc.com/store/airbnb-welcome-book/
 - Global Short Video Localizer Lite (Free): https://hankloc.com/store/global-short-video-localizer-lite/
 - Global Short Video Localizer Pro (US$14.99): https://hankloc.com/store/global-short-video-localizer-pro/
 - Product Photo to Selling Video (US$14.99): https://hankloc.com/store/product-photo-to-selling-video/
