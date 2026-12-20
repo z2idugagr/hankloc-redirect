@@ -42,3 +42,6 @@
 - 繁中首頁（免費工具、數位商品、企業服務）: https://hankloc.com/zh-tw/
 - 日本語ホーム（無料ツール、デジタル商品、企業向けサービス）: https://hankloc.com/ja/
 - 한국어 홈（무료 도구, 디지털 상품, 기업 서비스）: https://hankloc.com/ko/
+- 简体中文首页（免费工具、数字商品、企业服务）: https://hankloc.com/zh-cn/
+- Deutsche Startseite (kostenlose Tools, digitale Produkte, Unternehmensservices): https://hankloc.com/de/
+- Page d'accueil en français (outils gratuits, produits numériques, services aux entreprises): https://hankloc.com/fr/
