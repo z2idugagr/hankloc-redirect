@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Global Short Video Localizer Pro preview">
+<rect width="1200" height="630" fill="#0B1715"/><rect x="620" y="90" width="520" height="450" rx="24" fill="#17302B" stroke="#245047" stroke-width="2"/>
+<circle cx="90" cy="110" r="34" fill="#2DD4BF"/><text x="90" y="122" text-anchor="middle" font-family="Arial" font-size="34" font-weight="800" fill="#06231E">H</text>
+<text x="145" y="122" font-family="Arial" font-size="30" font-weight="700" fill="#EAF6F3">HankLoc Store</text>
+<text x="70" y="250" font-family="Arial" font-size="52" font-weight="800" fill="#EAF6F3">Global Short Video</text>
+<text x="70" y="315" font-family="Arial" font-size="52" font-weight="800" fill="#EAF6F3">Localizer Pro</text>
+<text x="70" y="405" font-family="Arial" font-size="44" font-weight="800" fill="#2DD4BF">US$14.99</text>
+<text x="70" y="470" font-family="Arial" font-size="26" fill="#A7C4BD">Real demo output, not a mockup.</text>
+<text x="70" y="510" font-family="Arial" font-size="26" fill="#A7C4BD">Instant Gumroad delivery.</text>
+<text x="660" y="196" font-family="monospace" font-size="27" fill="#EAF6F3">Real hook audit on the same sample:</text><text x="660" y="248" font-family="monospace" font-size="27" fill="#EAF6F3">text in first 3s: true</text><text x="660" y="300" font-family="monospace" font-size="27" fill="#EAF6F3">question / number / CTA: false</text><text x="660" y="352" font-family="monospace" font-size="27" fill="#EAF6F3">heuristic score: 20 / 100</text><text x="660" y="404" font-family="monospace" font-size="27" fill="#EAF6F3">Structural heuristic only.</text><text x="660" y="456" font-family="monospace" font-size="27" fill="#EAF6F3">Not a virality prediction.</text></svg>
