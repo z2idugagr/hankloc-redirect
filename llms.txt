@@ -26,3 +26,9 @@
 - 繁中商店: https://hankloc.com/zh-tw/store/
 - 繁中企業服務與透明價格: https://hankloc.com/zh-tw/services/
 - 繁中支援、訂單與付款政策: https://hankloc.com/zh-tw/support/
+- Privacy policy (checker text, badges, analytics, payments): https://hankloc.com/privacy/
+- Terms of service (estimates non-binding, official prices, written confirmation before payment): https://hankloc.com/terms/
+- Refund policy (platform purchases, undelivered scope, no unlock fees): https://hankloc.com/refund/
+- 繁中隱私政策: https://hankloc.com/zh-tw/privacy/
+- 繁中服務條款: https://hankloc.com/zh-tw/terms/
+- 繁中退款政策: https://hankloc.com/zh-tw/refund/
