@@ -36,6 +36,11 @@ form{display:grid;gap:12px;max-width:640px}label{display:grid;gap:4px;color:var(
 <div class="card"><h3>4. Delivery and QC</h3><p>Preview where agreed, independent check, then final files after payment terms are met.</p></div>
 </div><p class="sub">Portfolio and free quality tools live on our sister site: <a href="https://locrank.com/test-center/?utm_source=hankloc&utm_medium=referral&utm_campaign=services">LocRank test center</a>.</p></section>
 <section id="inquiry"><h2>Enterprise inquiry</h2>
+<div class="online-inquiry" style="margin:1rem 0">
+<a class="btn" style="display:inline-block;background:#1245a4;color:white;padding:.85rem 1rem;border-radius:.6rem;white-space:normal;max-width:100%;height:auto" href="https://docs.google.com/forms/d/e/1FAIpQLScYyVF_c5Gff_RI0wbq-aU-gZYIBshqu8loctsuPNAahaXyGA/viewform" target="_blank" rel="noopener noreferrer" data-quote-online>Request a quote online ↗</a>
+<p>Use our bilingual Google Form for translation, localization or subtitles. No email app needed. Include your scope and deadline. Please leave out confidential material.</p>
+<p><strong>Or prepare an email draft below</strong></p>
+</div>
 <form id="inq"><label>Service<select id="f-service"><option>Translation</option><option>Simplified to Taiwan Traditional review</option><option>Subtitles</option><option>Short video editing</option><option>Verify</option><option>White-label production</option><option>AI workflow</option><option>Paid trial</option></select></label>
 <label>Volume<input id="f-volume" placeholder="e.g. 20 videos, 50,000 words, 30 subtitle minutes"></label>
 <label>Deadline<input id="f-deadline" placeholder="e.g. 2027-01-15"></label>
@@ -54,4 +59,11 @@ location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('HankLoc en
 <footer><div class="wrap"><p>HankLoc and LocRank are operated together by Hank Chen. LocRank is the free tools and original reviews platform; HankLoc sells digital products and enterprise services.</p>
 <p><a href="/store/">Store</a> · <a href="/services/">Services</a> · <a href="/support/">Support</a> · <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p></div></footer><script>try{var t=localStorage.getItem('hl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 function hlTheme(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('hl-theme',d.dataset.theme)}catch(e){}}</script>
-<script src="https://locrank.com/assets/widget.js?v=4" defer></script></body></html>
+<script src="https://locrank.com/assets/widget.js?v=4" defer></script><script>
+document.querySelector('[data-quote-online]').addEventListener('click', function () {
+  if (typeof window.gtag === 'function' && new URLSearchParams(location.search).get('test') !== '1') {
+    window.gtag('event', 'quote_form_click', {form_provider: 'google_forms'});
+  }
+});
+</script>
+</body></html>
