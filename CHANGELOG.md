@@ -20,3 +20,5 @@
 - Added an owner issue template, guarded receipt workflow and checkpoint protocol. Existing Site quality remains the release check.
 
 - 2026-12-21 UTC — Added a direct bilingual localization inquiry form alongside email drafts. quote_form_click measures intent only.
+
+- 2026-12-21 — Added bilingual partner intake and manual referral handoff. No automatic payouts.
