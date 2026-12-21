@@ -16,3 +16,5 @@
 - 2026-12-21 — Verify first opted-in referral against receipt and signed terms manually.
 
 - 2026-12-21 — Verify actual receipt and source with consent. Reconcile signed agreements against settled payments only.
+
+- P0 Verify original Pro ZIP and seller fulfillment before bundling offline tools. Review 14 complete days per docs/SUBTITLE_PRODUCT.md.

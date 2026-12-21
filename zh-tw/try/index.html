@@ -11,7 +11,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:bold}
 </style><link rel="icon" href="/hankloc.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "免費 SRT 與 WebVTT 字幕檢查工具", "url": "https://hankloc.com/zh-tw/try/", "description": "免費檢查 SRT、WebVTT 字幕重疊、閱讀速度與行長，匯出 SRT 或 CSV 報告。字幕在瀏覽器內處理，檔案不會上傳。", "operatingSystem": "Web browser", "applicationCategory": "MultimediaApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><link rel="stylesheet" href="/studio.css">
 <script defer src="/studio.js"></script>
 <style id="hl-next-style">.hl-next{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.hl-next h3{margin:0 0 8px;font-size:1rem}.hl-next p{font-size:.94rem;color:var(--muted);margin-bottom:8px}.hl-next .btn{max-width:100%;white-space:normal}</style></head><body><header><div class="wrap nav"><a class="brand" href="/zh-tw/">HankLoc</a><nav class="links"><a href="/zh-tw/store/">商店</a><a href="/zh-tw/try/">免費試用</a><a href="/zh-tw/tutorials/">教學</a><a href="/zh-tw/services/">企業服務</a><a href="/zh-tw/support/">售後支援</a><a href="https://locrank.com/test-center/?utm_source=hankloc-zh&utm_medium=nav">LocRank 免費工具</a><a href="/try/">English</a></nav></div></header><main class="wrap"><div class="hero"><h1>上架前，先檢查字幕</h1><p class="sub">免費檢查 SRT、WebVTT 字幕重疊、閱讀速度與行長，匯出 SRT 或 CSV 報告。字幕在瀏覽器內處理，檔案不會上傳。 另一項台灣用詞工具會把文字送至 LocRank。</p></div>
-<script src="/subtitle-qa.js" defer></script><section><div class="grid">
+<script src="/subtitle-qa.js" defer></script><script src="/subtitle-repair.js" defer></script><script src="/subtitle-preview.js" defer></script><section><div class="grid">
 <div class="card" id="subtitle-check"><h2>1. SRT / VTT 字幕時間軸品管</h2><p>貼上 SRT，檢查重疊、時長、閱讀速度 CPS 與行長。對應 <a href="/zh-tw/store/global-short-video-localizer-lite/">Lite 免費工具包</a>。</p><textarea id="srt" aria-label="SRT 內容">1
 00:00:00,000 --> 00:00:01,200
 歡迎來到我們的頻道
@@ -46,13 +46,12 @@ var ta=document.getElementById('srt'); if(!ta)return;
 var wrap=document.createElement('div'); wrap.style.margin='10px 0';
 wrap.innerHTML='<label class="btn ghost" style="cursor:pointer">載入 .srt/.vtt 檔案（只在本機，不上傳）<input type="file" id="srtfile" accept=".srt,.vtt,text/plain" style="display:none"></label> '
 +'<button type="button" class="btn ghost" id="srtreport">下載 QA 報告（.csv）</button>'
-+'<div id="srtfilenote" aria-live="polite" style="margin-top:6px;opacity:.85">也可以把字幕檔拖放到上方文字框。VTT 時間格式會在框內轉成 SRT 形式。</div>';
++'<div id="srtfilenote" aria-live="polite" style="margin-top:6px;opacity:.85">也可以把字幕檔拖放到上方文字框。保留 VTT 時間格式以供修復。</div>';
 ta.parentNode.insertBefore(wrap,ta.nextSibling);
 var lastName='subtitle';
-function normalize(t){return t.replace(/^WEBVTT.*$/m,'').replace(/(^|\n)(\d{2}:\d{2}[.,]\d{3})\s*-->/g,'$100:$2 -->').replace(/-->\s*(\d{2}:\d{2}[.,]\d{3})/g,'--> 00:$1');}
-function loadFile(f){if(!f)return; lastName=f.name.replace(/\.[^.]+$/,'')||'subtitle';
+function loadFile(f){if(!f)return; if(f.size>4000000){document.getElementById("srtfilenote").textContent="4 MB max / 檔案上限 4 MB";return;} lastName=f.name.replace(/\.[^.]+$/,'')||'subtitle';
  f.arrayBuffer().then(function(buf){var text; try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){var cands=[];['gb18030','big5'].forEach(function(enc){try{cands.push(new TextDecoder(enc,{fatal:true}).decode(buf));}catch(e2){}});function sc(t){var v=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);if((c>=0xE000&&c<=0xF8FF)||c===0xFFFD)v-=10;else if(c>=0x4E00&&c<=0x9FFF)v+=1;}return v;}cands.sort(function(a,b){return sc(b)-sc(a);}); text=cands[0]||new TextDecoder('big5').decode(buf);}
-  ta.value=normalize(text); document.getElementById('srtfilenote').textContent='已在本機載入：'+f.name+' ('+text.length+' chars)';
+  ta.value=text; ta.dispatchEvent(new Event("input")); document.getElementById('srtfilenote').textContent='已在本機載入：'+f.name+' ('+text.length+' chars)';
   if(typeof srtQA==='function')srtQA();
   if(typeof gtag==='function')gtag('event','srt_file_load',{file_ext:(f.name.split('.').pop()||'').toLowerCase()});
  }).catch(function(){document.getElementById('srtfilenote').textContent='無法在本機讀取該檔案。';});}
@@ -181,6 +180,7 @@ function init(){
     });
   }catch(e){}
   var enhanced=function(){
+    if(typeof gtag==="function")gtag("event","subtitle_qa_start");
     var parsed=parseCuesDetailed(ta.value),out=document.getElementById("srtout");
     if(!parsed.cues.length){out.textContent=L.nocue;return;}
     var qa=qaCues(parsed.cues,thresholds(),parsed.malformed);
@@ -211,6 +211,9 @@ function init(){
     const files=Array.from(batch.files||[]);
     zipEntries=[]; csv=""; combined.disabled=zip.disabled=true;
     if(!files.length||files.length>20){note.textContent="請選擇 1 到 20 個檔案。";return;}
+    if(files.some(f=>f.size>4000000)||files.reduce((n,f)=>n+f.size,0)>20000000){
+      note.textContent="4 MB per file, 20 MB total / 單檔 4 MB，合計 20 MB";return;
+    }
     const entries=[],rows=[];
     let skipped=0;
     for(const [i,f] of files.entries()){
