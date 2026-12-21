@@ -20,3 +20,22 @@ if (links && !bar.querySelector(".hl-menu")) {
   });
 }
 })();
+
+/* Funnel interest only; never submit subtitle text, filenames, email, or purchase events. */
+(() => {
+  document.addEventListener("click", event => {
+    const link=event.target.closest?.("a[href]");
+    if(!link || typeof window.gtag!=="function") return;
+    const language=document.documentElement.lang;
+    const url=new URL(link.href);
+    if(link.closest(".hero") && url.origin===location.origin && /\/try\/$/.test(url.pathname) && url.hash==="#subtitle-check"){
+      window.gtag("event","subtitle_tool_open_click",{storefront_language:language});
+    } else if(link.closest(".hero,.hl-focus,.hl-next") && url.origin===location.origin && /\/store\/global-short-video-localizer-pro\/$/.test(url.pathname)){
+      window.gtag("event","pro_detail_click",{product_slug:"global-short-video-localizer-pro",storefront_language:language});
+    } else if(link.closest(".hl-focus") && url.origin==="https://zidug.gumroad.com" && url.pathname==="/l/global-short-video-localizer-pro"){
+      window.gtag("event","paid_product_click",{product_slug:"global-short-video-localizer-pro",storefront_language:language});
+    } else if(link.closest("#services,#inquiry,header") && url.origin==="https://locrank.com" && url.pathname==="/b2b/"){
+      window.gtag("event","enterprise_quote_click",{storefront_language:language});
+    }
+  });
+})();
