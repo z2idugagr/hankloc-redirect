@@ -24,3 +24,5 @@
 - 2026-12-21 — Added bilingual partner intake and manual referral handoff. No automatic payouts.
 
 - 2026-12-21 — Add online intake via existing hosted form, email backup and bilingual sales resources.
+
+- 2026-12-21 UTC — Preview conservative overlap trims and export a copy in both try pages. Local processing only. See docs/SUBTITLE_PRODUCT.md.
