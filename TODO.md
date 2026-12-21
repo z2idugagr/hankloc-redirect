@@ -12,3 +12,5 @@
 - Verify first scheduled queue pickup against the issue timeline and distinguish it from a bot receipt.
 
 - 2026-12-21 UTC — Verify Google Forms receipt with authorized test data before counting submissions. Reconcile paid orders separately.
+
+- 2026-12-21 — Verify first opted-in referral against receipt and signed terms manually.
