@@ -69,6 +69,38 @@ const paths = ["/de/steam-store-tc-pack/", "/tools/", "/blog/translation-pricing
    await purchase.click();await page.waitForURL("https://zidug.gumroad.com/l/global-short-video-localizer-pro");
    assert.equal(await page.locator("h1").innerText(),"Intercepted Pro checkout destination");
    console.log("PASS",width,"free timing QA → Pro preview → correct checkout destination (intercepted; no external request)");
+   for (const prefix of ["","/zh-tw"]) {
+     await page.goto(base+prefix+"/");
+     const free=page.locator('.hero a[href$="/try/#subtitle-check"]').first();
+     await inside(free);
+     const funnel=await page.evaluate(()=>{
+       const candidates=[
+        document.querySelector('.hero a[href$="/try/#subtitle-check"]'),
+        document.querySelector('.hl-focus a[href$="/store/global-short-video-localizer-pro/"]'),
+        document.querySelector('.hl-focus a[href="https://zidug.gumroad.com/l/global-short-video-localizer-pro"]')
+       ];
+       for(const link of candidates){link.addEventListener("click",e=>e.preventDefault(),{once:true});link.click();}
+       return window.dataLayer.filter(e=>e[0]==="event").map(e=>[e[1],e[2]]);
+     });
+     assert.deepEqual(funnel.map(e=>e[0]),["subtitle_tool_open_click","pro_detail_click","paid_product_click"]);
+     assert(funnel.every(e=>Object.keys(e[1]).every(k=>["storefront_language","product_slug"].includes(k))));
+     await free.click();
+     await page.waitForURL(base+prefix+"/try/#subtitle-check");
+     await page.locator('#srt').fill("1\n00:00:00,000 --> 00:00:03,000\nHello there.");
+     await page.locator('button[onclick="srtQA()"]').click();
+     assert.match(await page.locator('#srtout').innerText(),/0 (?:issues|個問題|項問題|個錯誤|項錯誤|問題|項)/);
+     const next=page.locator('.hl-next a.btn').first();
+     await inside(next);
+     const href=await next.getAttribute("href");
+     await next.click();
+     await page.waitForURL(base+href);
+     const buy=page.locator('a[href="https://zidug.gumroad.com/l/global-short-video-localizer-pro"]').first();
+     await inside(buy);
+     await buy.click();
+     await page.waitForURL("https://zidug.gumroad.com/l/global-short-video-localizer-pro");
+     assert.equal(await page.locator("h1").innerText(),"Intercepted Pro checkout destination");
+     console.log("PASS",width,prefix||"/","homepage → free QA → Pro → checkout, click intent has no personal data");
+   }
    await buyer.close();
   }
 
