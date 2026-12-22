@@ -20,3 +20,5 @@
 - P0 Verify original Pro ZIP and seller fulfillment before bundling offline tools. Review 14 complete days per docs/SUBTITLE_PRODUCT.md.
 
 - 2026-12-21 — Confirm real CRM receipt and Gumroad affiliate terms before outreach. Separate clicks from paid sales.
+
+- Verify signed-in Gumroad delivery and reconcile affiliate applications against private form responses before reporting totals.
