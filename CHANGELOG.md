@@ -30,3 +30,5 @@
 - 2026-12-21 — Bilingual opt-in checklist, affiliate application, pricing routes and failure handling.
 
 - Expose language and affiliate links beside the mobile offer. Run a real local SRT repair on both Pro pages and explain Gumroad delivery.
+
+- Clarify service and product scope, add affiliate review and resource links, and supply WebPage markup where absent.
