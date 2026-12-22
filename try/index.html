@@ -198,6 +198,7 @@ function init(){
     var parsed=parseCuesDetailed(ta.value),out=document.getElementById("srtout");
     if(!parsed.cues.length){out.textContent=L.nocue;return;}
     var qa=qaCues(parsed.cues,thresholds(),parsed.malformed);
+    document.dispatchEvent(new CustomEvent("qa-complete",{detail:"subtitle"}));
     setResult("srt-qa",qa.issues.length?Math.max(0,100-qa.issues.length*10):100);
     out.innerHTML='<span class="score">'+(qa.issues.length?L.fail:L.pass)+"</span>\n"+parsed.cues.length+" cues, "+qa.issues.length+" "+L.issues+(qa.issues.length?"\n"+qa.issues.join("\n"):"");
     if(typeof gtag==="function")gtag("event","srt_qa_advanced",{cues:parsed.cues.length,issues:qa.issues.length});

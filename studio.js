@@ -39,3 +39,6 @@ if (links && !bar.querySelector(".hl-menu")) {
     }
   });
 })();
+
+;(()=>{if(window.top!==window.self||document.querySelector('script[src="/conversion.js"]'))return;
+ const s=document.createElement('script');s.src='/conversion.js';document.head.append(s);})();
