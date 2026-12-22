@@ -28,3 +28,5 @@
 - 2026-12-21 UTC — Preview conservative overlap trims and export a copy in both try pages. Local processing only. See docs/SUBTITLE_PRODUCT.md.
 
 - 2026-12-21 — Bilingual opt-in checklist, affiliate application, pricing routes and failure handling.
+
+- Expose language and affiliate links beside the mobile offer. Run a real local SRT repair on both Pro pages and explain Gumroad delivery.
