@@ -34,3 +34,5 @@
 - Clarify service and product scope, add affiliate review and resource links, and supply WebPage markup where absent.
 
 - Link directly to Gumroad affiliate requests. Keep project referrals separate.
+2026-12-25 · Require explicit QA signup acknowledgement. Keep download available on failure and exclude flagged duplicates from acceptance events.
+Verified Worker response contract locally. Only 201 registered with duplicate=false records an acceptance. Returning subscribers can download without another conversion.
