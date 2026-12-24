@@ -26,3 +26,4 @@
 - Check private CRM delivery logs and Gumroad approved purchases. Do not count redirects as revenue.
 
 - Reconcile the first approved referral against a seller transaction. Application clicks are not sales.
+Verify the deployed lead response contract, CRM sync and email delivery independently before treating acknowledgements as confirmed subscribers.
